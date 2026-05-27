@@ -1,0 +1,16 @@
+name: "Vulkan-Utility-Libraries"
+description:
+    "Utility libraries for Vulkan developers"
+
+third_party {
+  homepage: "https://github.com/KhronosGroup/Vulkan-Utility-Libraries"
+  identifier {
+    type: "Git"
+    value: "https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git"
+    primary_source: true
+    version: "a663eca87ba71294dd4b74ba9d3e64a72d725453"
+  }
+  version: "a663eca87ba71294dd4b74ba9d3e64a72d725453"
+  last_upgrade_date { year: 2026 month: 5 day: 13 }
+  license_type: NOTICE
+}
