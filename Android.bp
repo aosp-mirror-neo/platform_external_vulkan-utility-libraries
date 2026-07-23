@@ -1,0 +1,70 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// WARNING: This is auto-generated file. Do not modify, since changes will
+// be lost! Modify scripts/gen_android_bp.py instead.
+
+package {
+    default_applicable_licenses: ["external_vulkan-utility-libraries_license"],
+}
+
+license {
+    name: "external_vulkan-utility-libraries_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-Apache-2.0",
+    ],
+    license_text: [
+        "LICENSE",
+    ],
+}
+
+cc_library_static {
+    name: "libvulkan_utility_libraries",
+    srcs: [
+        "scripts/gn/stub.cpp",
+        "src/layer/layer_settings_manager.cpp",
+        "src/layer/layer_settings_util.cpp",
+        "src/layer/vk_layer_settings.cpp",
+        "src/layer/vk_layer_settings_helper.cpp",
+        "src/vulkan/vk_safe_struct_core.cpp",
+        "src/vulkan/vk_safe_struct_ext.cpp",
+        "src/vulkan/vk_safe_struct_khr.cpp",
+        "src/vulkan/vk_safe_struct_manual.cpp",
+        "src/vulkan/vk_safe_struct_utils.cpp",
+        "src/vulkan/vk_safe_struct_vendor.cpp",
+    ],
+    header_libs: [
+        "vulkan_headers_vvl",
+    ],
+    export_header_lib_headers: [
+        "vulkan_headers_vvl",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+    local_include_dirs: [
+        "include",
+        "src",
+    ],
+    cflags: [
+        "-DVK_ENABLE_BETA_EXTENSIONS",
+        "-DVK_USE_PLATFORM_ANDROID_KHR",
+        "-Wno-error",
+        "-Wno-unused-parameter",
+        "-Wno-missing-field-initializers",
+    ],
+    sdk_version: "current",
+    stl: "libc++_static",
+}
