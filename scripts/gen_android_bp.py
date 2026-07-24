@@ -57,6 +57,11 @@ CFLAGS = [
     "-Wno-missing-field-initializers",
 ]
 
+APEX_AVAILABLE = [
+    "//apex_available:platform",
+    "com.android.graphics",
+]
+
 TEMPLATE = """// Copyright (C) 2026 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -103,6 +108,9 @@ cc_library_static {
 {CFLAGS}    ],
     sdk_version: "current",
     stl: "libc++_static",
+    apex_available: [
+{APEX_AVAILABLE}    ],
+    min_sdk_version: "36",
 }
 """
 
@@ -150,6 +158,7 @@ if __name__ == "__main__":
     sourceFiles = getSourceFiles()
 
     bpContent = TEMPLATE.replace("{SRC_FILES}", genBpStringList(sourceFiles))
+    bpContent = bpContent.replace("{APEX_AVAILABLE}", genBpStringList(APEX_AVAILABLE))
     bpContent = bpContent.replace("{CFLAGS}", genBpStringList(CFLAGS))
     bpContent = bpContent.replace("{LOCAL_INCLUDE_DIRS}", genBpStringList(LOCAL_INCLUDE_DIRS))
     bpContent = bpContent.replace("{EXPORT_INCLUDE_DIRS}", genBpStringList(EXPORT_INCLUDE_DIRS))

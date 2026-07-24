@@ -67,4 +67,9 @@ cc_library_static {
     ],
     sdk_version: "current",
     stl: "libc++_static",
+    apex_available: [
+        "//apex_available:platform",
+        "com.android.graphics",
+    ],
+    min_sdk_version: "36",
 }
